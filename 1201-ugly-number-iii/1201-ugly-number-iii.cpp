@@ -1,26 +1,31 @@
+
 class Solution {
 public:
+    long long lcm(long long a, long long b) {
+        return (a / gcd(a, b)) * b;
+    }
+
     int nthUglyNumber(int n, int a, int b, int c) {
-        long long lab = lcm((long long)a, (long long)b);
-        long long lac = lcm((long long)a, (long long)c);
-        long long lbc = lcm((long long)b, (long long)c);
-        long long labc = lcm(lab, (long long)c);
+        long long ab = lcm(a, b);
+        long long bc = lcm(b, c);
+        long long ac = lcm(a, c);
+        long long abc = lcm(ab, c);
 
-        auto countUgly = [&](long long x) -> long long {
-            return x / a + x / b + x / c - x / lab - x / lac - x / lbc +
-                   x / labc;
-        };
+        long long low = 1, high = 2e9;
 
-    
-        long long lo = 1, hi = 2000000000LL;
-        while (lo < hi) {
-            long long mid = lo + (hi - lo) / 2;
-            if (countUgly(mid) >= n) {
-                hi = mid;
-            } else {
-                lo = mid + 1;
-            }
+        while(low < high) {
+            long long mid = low + (high - low) / 2;
+
+            long long count = mid/a + mid/b + mid/c
+                            - mid/ab - mid/bc - mid/ac
+                            + mid/abc;
+
+            if(count >= n)
+                high = mid;
+            else
+                low = mid + 1;
         }
-        return (int)lo;
+
+        return low;
     }
 };
